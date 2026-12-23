@@ -21,6 +21,7 @@ option(XMMS_ENABLE_PULSE    "Build PulseAudio output plugin" ON)
 option(XMMS_ENABLE_OSS      "Build OSS output plugin"        ON)
 option(XMMS_ENABLE_ESD      "Build ESD/esound output plugin" OFF)  # deprecated
 option(XMMS_ENABLE_DISKWRITER "Build disk-writer output plugin" ON)
+option(XMMS_ENABLE_RTSP "Build FFmpeg-backed RTSP output plugin" OFF)
 option(XMMS_ENABLE_MPG123   "Build mpg123 input plugin"      ON)
 option(XMMS_ENABLE_WAV      "Build WAV input plugin"         ON)
 option(XMMS_ENABLE_VORBIS   "Build Ogg/Vorbis input plugin"  ON)
