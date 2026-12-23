@@ -24,21 +24,18 @@ if(XMMS_ENABLE_RTSP)
     find_program(XMMS_FFMPEG_EXECUTABLE NAMES ffmpeg)
     if(XMMS_FFMPEG_EXECUTABLE)
         execute_process(
-            COMMAND "${XMMS_FFMPEG_EXECUTABLE}" -hide_banner -encoders
+            COMMAND "${XMMS_FFMPEG_EXECUTABLE}" -hide_banner -h encoder=aac
             RESULT_VARIABLE XMMS_FFMPEG_ENCODER_STATUS
-            OUTPUT_VARIABLE XMMS_FFMPEG_ENCODERS
+            OUTPUT_QUIET
             ERROR_QUIET
         )
         execute_process(
-            COMMAND "${XMMS_FFMPEG_EXECUTABLE}" -hide_banner -formats
-            RESULT_VARIABLE XMMS_FFMPEG_FORMAT_STATUS
-            OUTPUT_VARIABLE XMMS_FFMPEG_FORMATS
+            COMMAND "${XMMS_FFMPEG_EXECUTABLE}" -hide_banner -h muxer=rtsp
+            RESULT_VARIABLE XMMS_FFMPEG_MUXER_STATUS
+            OUTPUT_QUIET
             ERROR_QUIET
         )
-        string(FIND "${XMMS_FFMPEG_ENCODERS}" " aac " XMMS_FFMPEG_AAC_INDEX)
-        string(FIND "${XMMS_FFMPEG_FORMATS}" "  rtsp " XMMS_FFMPEG_RTSP_INDEX)
-        if(XMMS_FFMPEG_ENCODER_STATUS EQUAL 0 AND XMMS_FFMPEG_FORMAT_STATUS EQUAL 0
-           AND NOT XMMS_FFMPEG_AAC_INDEX EQUAL -1 AND NOT XMMS_FFMPEG_RTSP_INDEX EQUAL -1)
+        if(XMMS_FFMPEG_ENCODER_STATUS EQUAL 0 AND XMMS_FFMPEG_MUXER_STATUS EQUAL 0)
             add_subdirectory(rtsp)
         else()
             message(WARNING "ffmpeg lacks AAC encoding or RTSP output — disabling RTSP output plugin")
