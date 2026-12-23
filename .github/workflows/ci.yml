@@ -193,7 +193,7 @@ jobs:
             cmake ninja-build pkg-config \
             libgtk-3-dev libglib2.0-dev libasound2-dev libpulse-dev \
             libvorbis-dev libogg-dev libmpg123-dev libflac-dev \
-            libx11-dev libxext-dev libxxf86vm-dev
+            libx11-dev libxext-dev libxxf86vm-dev ffmpeg
 
       - name: Configure with CMake
         run: |
@@ -208,6 +208,15 @@ jobs:
 
       - name: Build
         run: cmake --build build -j"$(nproc)"
+
+      - name: Build optional RTSP output plugin
+        run: |
+          cmake -S . -B build-rtsp -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DXMMS_GTK_VERSION=3 \
+            -DXMMS_ENABLE_RTSP=ON \
+            -DXMMS_ENABLE_MIKMOD=OFF
+          cmake --build build-rtsp --target RTSP xmms -j"$(nproc)"
 
       - name: Upload compile_commands.json
         uses: actions/upload-artifact@v4
